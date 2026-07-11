@@ -1,0 +1,187 @@
+/* Base / Mobile-First Styles (No media queries for mobile) */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 15px 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin: 0;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Grid Layout - 1 Column for Mobile with 10px gap */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 15px;
+}
+
+figure {
+    margin: 0;
+    border: 3px solid #ccc;
+    background-color: #fff;
+    padding: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0;
+}
+
+footer a {
+    font-size: 18px;
+    border: 2px solid #000;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: #fff;
+    transition: background-color 0.2s;
+}
+
+footer a:hover {
+    background-color: #eee;
+}
+
+/* 1. Tablet View (triggered at 772px) */
+@media screen and (min-width: 772px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    figure {
+        border-radius: 50%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    figure img {
+        width: 70%;
+        margin: 0 auto;
+    }
+
+    figure:last-of-type {
+        grid-column: span 2;
+        aspect-ratio: auto;
+        padding: 20px;
+    }
+    
+    figure:last-of-type img {
+        width: 45%;
+    }
+}
+
+/* 2. Large Screen View (triggered at 992px) */
+@media screen and (min-width: 992px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    
+    figure {
+        border-radius: 0;
+        aspect-ratio: auto;
+        display: block;
+        padding: 15px;
+    }
+    
+    figure img {
+        width: 100%;
+    }
+    
+    figure:last-of-type {
+        grid-column: auto;
+    }
+    
+    figure:last-of-type img {
+        width: 100%;
+    }
+    
+    figure:nth-of-type(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* 3. Motion Preference (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 4. Color Scheme Preference (prefers-color-scheme) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+    
+    header {
+        background-color: #1f1f1f;
+        border-bottom: 1px solid #333;
+    }
+    
+    h1, a {
+        color: #ffffff;
+    }
+    
+    footer a {
+        background-color: #1e1e1e;
+        border-color: #ffffff;
+        color: #ffffff;
+    }
+    
+    footer a:hover {
+        background-color: #333333;
+    }
+    
+    figure {
+        background-color: #1e1e1e;
+        color: #fff176; /* High contrast yellow for dark mode text */
+        border-color: #000000;
+    }
+}
